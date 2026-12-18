@@ -12,6 +12,7 @@ import {
   AlertCircle,
   ChevronDown,
   FileCheck2,
+  BookOpen,
 } from 'lucide-react';
 import {
   GenerationHistoryEntry,
@@ -23,6 +24,7 @@ import { DEFAULT_PERIODS, loadInitialDataset } from './data/defaultDataset';
 import { parseSpreadsheetFile } from './utils/excelParser';
 import { formatRupiah, toTerbilang } from './utils/formatters';
 import { downloadBatchSlipZip, downloadSingleSlipPdf } from './utils/pdfGenerator';
+import { downloadUserManualPdf } from './utils/manualPdfGenerator';
 import { SlipPreviewModal } from './components/SlipPreviewModal';
 import { GasExportModal } from './components/GasExportModal';
 import { SettingsModal } from './components/SettingsModal';
@@ -596,10 +598,21 @@ export default function App() {
             </button>
           </div>
 
-          <div className="hidden items-center gap-3 text-xs text-slate-500 sm:flex">
-            <span>Sumber: {currentPeriod.sourceSheet}</span>
-            <span aria-hidden="true">·</span>
-            <span>Ketua Pelaksana: {settings.ketuaPelaksana}</span>
+          <div className="flex flex-wrap items-center gap-3 text-xs text-slate-500">
+            <span className="hidden sm:inline">Sumber: {currentPeriod.sourceSheet}</span>
+            <span className="hidden sm:inline" aria-hidden="true">·</span>
+            <span className="hidden sm:inline">Ketua Pelaksana: {settings.ketuaPelaksana}</span>
+            <button
+              type="button"
+              onClick={() => {
+                const name = downloadUserManualPdf();
+                showNotice('success', `Buku panduan penggunaan (${name}) berhasil diunduh.`);
+              }}
+              className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50"
+            >
+              <BookOpen className="h-3.5 w-3.5 text-[#0F2D52]" />
+              Panduan PDF
+            </button>
           </div>
         </div>
 
@@ -1064,7 +1077,20 @@ export default function App() {
           <span>
             Universitas Dian Nuswantoro · Sistem Pembuat Slip Honor Otomatis (Read-Only Engine)
           </span>
-          <span>Format Output: PDF 2 Halaman (Halaman 1 Slip Honor · Halaman 2 Rekap Jumlah Jaga)</span>
+          <div className="flex flex-wrap items-center gap-3">
+            <span>Format Output: PDF 2 Halaman (Halaman 1 Slip Honor · Halaman 2 Rekap Jumlah Jaga)</span>
+            <span aria-hidden="true">·</span>
+            <button
+              type="button"
+              onClick={() => {
+                const name = downloadUserManualPdf();
+                showNotice('success', `Buku panduan penggunaan (${name}) berhasil diunduh.`);
+              }}
+              className="font-medium text-[#0F2D52] underline-offset-2 hover:underline"
+            >
+              Unduh Buku Panduan (PDF)
+            </button>
+          </div>
         </div>
       </footer>
 
