@@ -1,0 +1,6 @@
+{
+  "name": "Sistem Slip Honor Otomatis - UDINUS",
+  "description": "Dashboard administrasi otomatis untuk generate slip honorarium ujian dan rekap jumlah jaga dosen Universitas Dian Nuswantoro dalam format PDF dua halaman.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
