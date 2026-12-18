@@ -259,7 +259,9 @@ export async function loadInitialDataset(): Promise<{
 }> {
   let csvText = '';
   try {
-    const res = await fetch('/assets/aistudio/20261_Pengajuan_UTS-OSCE_ffd252a2');
+    const baseUrl = import.meta.env.BASE_URL || '/';
+    const assetUrl = `${baseUrl.endsWith('/') ? baseUrl : baseUrl + '/'}assets/aistudio/20261_Pengajuan_UTS-OSCE_ffd252a2`;
+    const res = await fetch(assetUrl);
     if (res.ok) {
       csvText = await res.text();
     }
